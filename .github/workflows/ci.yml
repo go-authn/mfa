@@ -118,7 +118,7 @@ jobs:
           go-version-file: go.mod
           check-latest: true
           cache: true
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - run: env "$(go -C "${{ github.workspace }}/tools/govulncheck" tool -n golang.org/x/vuln/cmd/govulncheck)" ./...
 
   # Every architecture RUNS the tests, not only builds them: two lanes
   # (amd64, arm64) native, 386 natively on the amd64 runner, the others
